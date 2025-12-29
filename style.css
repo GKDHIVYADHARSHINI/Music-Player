@@ -1,0 +1,115 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.player {
+    width: 300px;
+    background: #fff;
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.player h2 {
+    margin-bottom: 5px;
+}
+
+.song {
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.artist {
+    font-size: 14px;
+    color: gray;
+    margin-bottom: 15px;
+}
+
+/* Album art */
+.album {
+    width: 150px;
+    height: 150px;
+    background: linear-gradient(45deg, #ff758c, #ff7eb3);
+    border-radius: 50%;
+    margin: 15px auto;
+}
+
+/* Hide checkbox */
+#play {
+    display: none;
+}
+
+/* Controls */
+.controls {
+    margin: 15px 0;
+}
+
+.btn {
+    width: 60px;
+    height: 60px;
+    display: inline-block;
+    border-radius: 50%;
+    background: #667eea;
+    cursor: pointer;
+    position: relative;
+}
+
+/* Play icon */
+.btn::before {
+    content: '';
+    position: absolute;
+    left: 24px;
+    top: 18px;
+    border-style: solid;
+    border-width: 12px 0 12px 18px;
+    border-color: transparent transparent transparent white;
+}
+
+/* Pause icon when checked */
+#play:checked + .album + .controls .btn::before {
+    width: 8px;
+    height: 24px;
+    left: 18px;
+    top: 18px;
+    border: none;
+    background: white;
+    box-shadow: 14px 0 0 white;
+}
+
+/* Rotate album when playing */
+#play:checked + .album {
+    animation: spin 3s linear infinite;
+}
+
+@keyframes spin {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Progress bar */
+.progress {
+    height: 6px;
+    background: #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.progress-bar {
+    width: 40%;
+    height: 100%;
+    background: #667eea;
+}
